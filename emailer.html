@@ -1,1 +1,672 @@
 
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title>The Vibe Email</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap');
+    
+        /* Dark Mode Prevention */
+        [data-ogsc] .template-wrapper,
+        [data-ogsb] .template-wrapper {
+            background-color: #EDEDED !important;
+        }
+        
+        /* Outlook Dark Mode Fix */
+        [data-ogsc] td,
+        [data-ogsb] td {
+            color: inherit !important;
+        }
+
+        /* Not guaranteed to work in all email clients */
+        h1, h2, h3 {
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        p, td, li {
+            font-family: 'Raleway', Arial, sans-serif;
+        }
+
+        /* Force light mode for key elements */
+        .force-light-bg {
+            background-color: force-light-bg !important;
+        }
+        
+        .force-gray-bg {
+            background-color: force-light-bg !important;
+        }
+        
+        .force-purple-bg {
+            background-color: #4B2767 !important;
+        }
+
+        .stack.mobile-list {
+          padding-left: 3% !important;
+        }
+
+        .image-list-section.force-purple-bg {
+          padding-left: 15% !important;
+          padding-right: 15% !important;
+        }
+
+
+        .gs li {
+            margin-left: 0px!important;
+            margin-top: 7px!important;
+        }
+
+        .header-title2 {
+          margin: 0px !important;
+        }
+
+        .perfect-for-title {
+              font-size: 30px !important;
+              text-align: left !important;
+              line-height: 20px;
+              padding-left:0px!important;
+              padding-bottom: 10px!important;
+              padding-top: 10px!important;
+            }
+            
+
+        /* Responsive Media Queries - These OVERRIDE inline CSS with !important */
+        @media only screen and (max-width: 640px) {
+            [data-ogsc] .template-wrapper,
+            [data-ogsb] .template-wrapper {
+                background-color: #EDEDED !important;
+            }
+            
+
+            .template-wrapper {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            
+            .stack {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            
+            .center-on-mobile {
+                text-align: center !important;
+            }
+            
+            .padding-mobile {
+                padding: 20px !important;
+            }
+            
+            .hide-on-mobile {
+                display: none !important;
+            }
+            
+            /* Header adjustments */
+            .header-section {
+                padding: 80px 40px 95px 40px !important;
+            }
+            
+            .header-logo {
+                width: 90px !important;
+                margin-bottom: 15px !important;
+            }
+            
+            .header-title1 {
+                font-size: 28px !important;
+                line-height: 0px !important;
+                margin-top: 20px!important;
+            }
+            
+            .header-title2 {
+                font-size: 45px !important;
+                line-height: 0px !important;
+                padding-top: 30px!important;
+            }
+
+            
+            
+            /* Intro section */
+            .intro-text {
+                font-size: 20px !important;
+                line-height: 28px !important;
+                padding: 15px 15px !important;
+            }
+            
+            .intro-text br {
+              display: none!important;
+            }
+
+
+            .intro-text.force-gray-bg p {
+              font-size: 18px !important;
+            }
+
+
+
+            /* About section */
+            .about-section {
+                padding: 20px 20px 20px 20px !important;
+            }
+            
+            .about-title {
+                font-size: 36px !important;
+                line-height: 65px !important;
+                margin-bottom: 20px !important;
+            }
+
+             .about-title span {
+              font-size: 32px!important;
+             }
+
+             .about-title strong {
+              display: block;
+              line-height: 15px;
+             }
+
+             .about-section.force-purple-bg {
+              margin-bottom: 0px !important;
+              padding-bottom: 0px !important;
+            }
+
+            
+            .about-text {
+                font-size: 18px !important;
+                line-height: 26px !important;
+                padding-bottom: 10px !important;
+            }
+
+            .about-text br{
+              display: none!important;
+            }
+            
+            /* Image + List section */
+            .image-list-section {
+                padding: 20px !important;
+            }
+            
+            .mobile-image {
+                padding-right: 0px !important;
+                padding-bottom: 20px !important;
+            }
+            
+            .mobile-list {
+                padding-left: 0px !important;
+                text-align: left !important;
+                margin-left: 0px!important;
+            }
+
+            .stack.mobile-list {
+              margin-left: 0px!important;
+              padding-left: 0px!important;
+            }
+            
+            .perfect-for-title {
+              font-size: 30px !important;
+              text-align: left !important;
+              margin-bottom: 20px !important;
+              margin-left: 5px !important;
+              line-height: 20px;
+              padding-left: 0px!important;
+              padding-bottom: 0px!important;
+            }
+            
+            .list-item-text {
+                font-size: 22px !important;
+                line-height: 22px !important;
+            }
+
+            .list-item-text img {
+              width: 10% !important;
+            }
+            
+            /* Amenities section */
+            .amenities-section {
+                padding: 30px 20px !important;
+                padding-bottom: 0px!important;
+            }
+            
+            .amenity-column {
+              display: block !important;
+              width: 95% !important;
+              padding: 0px !important;
+            }
+            
+            .amenity-text {
+              font-size: 22px !important;
+              line-height: 27px !important;
+              font-weight: 500 !important;
+            }
+
+            .amenity-column br {
+              display: none!important;
+            }
+
+            /* Map section */
+            .map-section {
+                padding: 20px !important;
+            }
+            
+            .map-image {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            
+
+            .map-section.force-gray-bg {
+              padding-top: 0px !important;
+            }
+
+
+
+
+            /* Discount section */
+            .discount-table {
+                width: 90% !important;
+                margin-bottom: 30px !important;
+            }
+            
+            .discount-text1 {
+                font-size: 22px !important;
+                line-height: 28px !important;
+            }
+            
+            .discount-title {
+                font-size: 32px !important;
+                line-height: 44px !important;
+            }
+            
+            .discount-text2 {
+                font-size: 20px !important;
+                line-height: 24px !important;
+            }
+            
+            /* CTA Button */
+            .cta-button {
+              font-size: 26px !important;
+              padding: 15px 35px !important;
+              width: 80% !important;
+            }
+            
+            .cta-section {
+                padding: 0px 20px 25px 20px !important;
+            }
+            
+            /* Footer */
+            .footer-section {
+                padding:0px 15px 20px 15px !important;
+            }
+            
+            .footer-text {
+                font-size: 18px !important;
+                line-height: 26px !important;
+            }
+            
+            .footer-signature {
+                font-size: 16px !important;
+                line-height: 22px !important;
+            }
+
+
+            .header-title2 {
+              margin: 0px !important;
+            }
+
+            .footer-text br{
+              display: none!important;
+            }
+
+
+            #footer-credit {
+              font-size: 18px!important;
+              padding-top: 0px!important;
+              margin-top: 30px!important;
+            }
+
+            .image-list-section.force-purple-bg {
+              padding-left:7%!important;
+              padding-right:7%!important;
+            }
+
+            #mobile-line-break {
+              display: block!important;
+            }
+
+            
+
+        }
+
+        /* Dark mode specific fixes */
+        @media (prefers-color-scheme: dark) {
+            .force-light-bg,
+            .template-wrapper {
+                background-color: #ffffff !important;
+            }
+            
+            .force-gray-bg {
+                background-color: #EDEDED !important;
+            }
+            
+            .force-purple-bg {
+                background-color: #4B2767 !important;
+            }
+        }
+    </style>
+  </head>
+  <body style="margin:0; padding:0; background-color:#f4f4f4;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f4f4">
+      <tr>
+        <td align="center">
+          <!-- Container -->
+          <table class="template-wrapper force-light-bg" width="900" cellpadding="0" cellspacing="0" border="0" style="background:#EDEDED; margin: 0 auto;">
+            
+            <!-- Section 1: Header -->
+            <tr>
+              <td background="https://storage.mlcdn.com/account_image/946252/B5uKs5S5oUbGwS19gu0PmK3Y5yz8piZW6xTMHefa.png" align="center" class="header-section" style="padding: 40px; background-color: #d3d3d3; background-size: cover;background-position: center center; padding-bottom: 190px; padding-top: 150px;">
+
+              
+              
+                <img class="header-logo" width="110" src="https://storage.mlcdn.com/account_image/946252/eo2fngaYW5sjBcdBEPlzhaaxRtbyvQkrwcCIHW5K.png" alt="logo" style="display: block;">
+
+
+
+                <h1 class="header-title1" style="font-family: raleway, sans-serif; font-size: 45px; font-weight: 200; color: white; line-height: 5px;">Introducing</h1>
+                <h2 class="header-title2" style="font-family: Poppins, sans-serif; font-size: 70px; color: white; line-height: 0px; font-weight: 700;padding-top: 35px;">The Vibe</h2>
+              </td>
+            </tr>
+
+            <!-- Section 2: Intro -->
+            <tr>
+              <td class="intro-text force-gray-bg" style="padding: 20px; font-size: 28px; color: rgba(0, 0, 0, 0.847); background-color: #EDEDED; text-align: center; font-weight: 400; font-family: raleway, sans-serif; line-height: 38px;">
+                <p>Your new favourite training venue has arrived.<br>Located at Paya Lebar Square – just next to Paya Lebar MRT!</p>
+              </td>
+            </tr>
+
+            <!-- Section 3: About -->
+            <tr style="border-bottom-color: transparent;">
+              <td class="about-section force-purple-bg" style="padding:50px; background-color:#4B2767; text-align: center; padding-bottom:0px;">
+                <h1 class="about-title" style="color: #ffffff; margin: 0;">
+                  <span style="font-family: Poppins, Arial, sans-serif; font-size: 50px; font-weight: normal;">
+                      Say Hello to 
+                      <strong style="font-weight: 700; color:white;">The Vibe</strong>
+                  </span>
+                </h1>
+                
+                <p class="about-text" style="padding: 20px; font-size: 25px; color:white; text-align: center; font-weight: 400; font-family: raleway, sans-serif; line-height: 25px; padding: 0px; margin:0px; padding-bottom: 10px;">
+                  <strong>V</strong>enue for <strong>I</strong>deas, <strong>B</strong>rainstorming & <strong>E</strong>xperiences.
+                </p>
+                
+                <p class="about-text" style="padding: 20px; font-size: 25px; color:white; text-align: center; font-weight: 400; font-family: raleway, sans-serif; line-height: 35px; padding: 0px; margin:0px; padding-top: 5px;">
+                 <span style="font-weight: 600;">Looking for a venue that actually vibes with your energy?</span>
+                </p>
+
+
+                <p class="about-text" style="padding: 20px; font-size: 22px; color:white; text-align: center; font-weight: 400; font-family: raleway, sans-serif; line-height: 35px; padding: 0px; margin:0px">
+                  We've got just the space.<br> We're excited to launch The Vibe – our newly launched,<br>fully-equipped training room at Paya Lebar Square.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Section 3: Image + List -->
+            <tr style="border: none; border-color: #4B256D;border-top: 1px solid 4B256D;">
+              <td class="image-list-section force-purple-bg" style="padding:50px; background-color:#4B2767; text-align: center; padding-left: 10%; padding-right: 10%; padding-top: 30px; border: none;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td class="stack mobile-image" width="50%" valign="top" style="padding-right:10px; padding-bottom: 0px;">
+                      <img src="https://storage.mlcdn.com/account_image/946252/C2zEBGiyMzwLbV5xP6bhqWWur7a5uN675GosIgSp.png" alt="meeting room" width="100%" style="display: block; max-width: 100%; border-radius: 30px;">
+                    </td>
+                    <td class="stack mobile-list" width="50%" valign="top" style="text-align: left; padding-left: 5%; padding-bottom: 0px;">
+                      <h3 class="perfect-for-title" style="font-family: raleway, sans-serif; margin-bottom:5px; font-size: 35px; color: #F54034; font-weight: bold; padding-top: 0px; margin-top: 0px; margin-left: 5px;">Perfect for:</h3>
+                      
+                      <ul style="padding-left:0px; padding-top: 0px; margin-top: 0px; font-family: Arial, sans-serif; font-size: 14px; color:white; list-style-type:none;">
+                        <li class="list-item-text" style="font-family: raleway, sans-serif; font-size: 22px; color: white; line-height: 24px; margin-bottom: 10px;">
+                            <img src="https://storage.mlcdn.com/account_image/946252/ZIdhfbSuRuGGTE4nqFghA4UwTVECzSBAOLa3c8Mg.png"
+                                width="12%"
+                                alt="icon"
+                                style="vertical-align: middle; display: inline-block; margin-right: 8px;">
+                            <span style="vertical-align: middle;">Training workshops</span>
+                        </li>
+
+                        <li class="list-item-text" style="font-family: raleway, sans-serif; font-size: 22px; color: white; line-height: 24px; margin-bottom: 10px;">
+                            <img src="https://storage.mlcdn.com/account_image/946252/G0e04sHRd8lg4uFOWR8y5XEiTK7IoS1MEFF4dOnX.png"
+                                width="12%"
+                                alt="icon"
+                                style="vertical-align: middle; display: inline-block; margin-right: 8px;">
+                            <span style="vertical-align: middle;">Tuition classes</span>
+                        </li>
+
+                        <li class="list-item-text" style="font-family: raleway, sans-serif; font-size: 22px; color: white; line-height: 24px; margin-bottom: 10px;">
+                            <img src="https://storage.mlcdn.com/account_image/946252/Okk01YiEHPbZUi8bkvpqNOI6WvzbzyPl4KENIkFI.png"
+                                width="12%"
+                                alt="icon"
+                                style="vertical-align: middle; display: inline-block; margin-right: 8px;">
+                            <span style="vertical-align: middle;">Client sessions</span>
+                        </li>
+
+                        <li class="list-item-text" style="font-family: raleway, sans-serif; font-size: 22px; color: white; line-height: 24px;">
+                            <img src="https://storage.mlcdn.com/account_image/946252/rovBDzHEIDdkfMWFxnPtfVdz5Pkbtz0ffqaHNmzp.png"
+                                width="12%"
+                                alt="icon"
+                                style="vertical-align: middle; display: inline-block; margin-right: 8px;">
+                            <span style="vertical-align: middle;">Seminars & more</span>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+
+           <!--Section 4: Image with list--> 
+            
+          <tr>
+              <td class="amenities-section force-gray-bg" style="padding: 50px; background-color: #EDEDED; padding-bottom:0px; padding-left: 15%; padding-right: 15%; padding-top:50px;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="width: 100%;">
+                      <tr>
+                          <!-- Image Column -->
+                          <td style="width: 50%; vertical-align: top; padding-right: 20px;">
+                              <img src="https://storage.mlcdn.com/account_image/946252/wviUlX9RTO6ZtuAFeqtEOGS1xHAWuzPVH6MGgfjp.jpg" 
+                                  width="100%" 
+                                  alt="Cluster seating" 
+                                  style="display: block; border: 10px solid white; border-radius: 15px; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);">
+                          </td>
+                          
+                          <!-- Amenities List Column -->
+                          <td style="width: 50%; vertical-align: center; padding-left: 20px;">
+                              <table role="presentation" cellspacing="0" cellpadding="5" border="0" style="margin-bottom: 10px; margin-left:15px;">
+                                  <tr>
+                                      <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;">
+                                          
+                                        <ul style="margin: 0px; padding: 0px;">
+                                            <li>AV system with 2 wireless microphones</li>
+                                        </ul>
+                                        
+                                      </td>
+                                  </tr>
+
+                                  <tr>
+                                      <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;">
+                                        <ul style="margin: 0px; padding: 0px;"> 
+                                            <li>Projector & screen</li>
+                                        </ul>                                                                               
+                                      </td>
+                                  </tr>
+
+                                  <tr>
+                                        <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;">
+                                            <ul style="margin: 0px; padding: 0px;">
+                                                <li>Flipchart with <br>flipchart paper</li>
+                                            </ul>
+                                           
+                                        </td>
+                                  </tr>
+                              </table>
+                          </td>
+                      </tr>
+                  </table>
+              </td>
+          </tr>
+
+
+
+          <tr>
+              <td class="amenities-section force-gray-bg" style="padding: 50px; background-color: #EDEDED; padding-bottom: 25px; padding-left: 15%; padding-right: 15%; padding-top: 25px;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="width: 100%;">
+                      <tr>
+                          <!-- Image Column -->
+                          <td style="width: 50%; vertical-align: top; padding-right: 20px;">
+                              <img src="https://storage.mlcdn.com/account_image/946252/ij43OvHoA2FdCKtwSJ2xbQe9aEs5d8XD07kqOhKz.jpg" 
+                                  width="100%" 
+                                  alt="Cluster seating" 
+                                  style="display: block; border: 10px solid white; border-radius: 15px; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);">
+                          </td>
+                          
+                          <!-- Amenities List Column -->
+                          <td style="width: 50%; vertical-align: center; padding-left: 20px; ">
+                              <table role="presentation" cellspacing="0" cellpadding="5" border="0" style="margin-bottom: 10px; padding-left:15px;">
+                                  <tr>
+                                      <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;">
+
+                                        <ul style="margin: 0px; padding: 0px;">
+                                            <li>High-speed Wi-Fi </li>
+                                        </ul>
+
+                                          
+                                      </td>
+                                  </tr>
+
+                                  <tr>
+                                      <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;">
+                                            <ul style="margin: 0px; padding: 0px;">
+                                                <li>Instant coffee & tea</li>  
+                                            </ul>                                           	
+                                      </td>
+                                  </tr>
+
+                                  <tr>
+                                      <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;"">
+                                         <ul style="margin: 0px; padding: 0px;">
+                                                <li>Snack bar with<br>chocolates & sweets </li>
+                                         </ul>                                        
+                                      </td>
+                                  </tr>
+                              </table>
+                          </td>
+                      </tr>
+                  </table>
+              </td>
+          </tr>
+
+
+          <tr>
+              <td class="amenities-section force-gray-bg" style="padding: 50px; background-color: #EDEDED; padding-bottom:50px; padding-left: 15%; padding-right: 15%; padding-top: 25px;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="width: 100%;">
+                      <tr>
+                          <!-- Image Column -->
+                          <td style="width: 50%; vertical-align: top; padding-right: 20px;">
+                              <img src="https://storage.mlcdn.com/account_image/946252/wHODBnJQCaWDhhXsou1IVfaoEaegvr7Au7JUMz1P.jpg" 
+                                  width="100%" 
+                                  alt="Cluster seating" 
+                                  style="display: block; border: 10px solid white; border-radius: 15px; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);">
+                          </td>
+                          
+                          <!-- Amenities List Column -->
+                          <td style="width: 50%; vertical-align: center; padding-left: 20px;">
+                              <table role="presentation" cellspacing="0" cellpadding="5" border="0" style="margin-bottom: 10px; padding-left:15px;">
+                                  <tr>
+                                      <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;">
+                                          <ul style="margin: 0px; padding: 0px;">
+                                                <li>Fits 50 pax (theatre style) or 30 pax (cluster style)</li>
+                                          </ul>
+                                        	
+                                      </td>
+                                  </tr>
+
+                                  <tr>
+                                      <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;">
+                                            <ul style="margin: 0px; padding: 0px;">
+                                                <li>Whiteboard available</li>
+                                            </ul>                                        
+                                      </td>
+                                  </tr>
+
+                                  <tr>
+                                        <td class="amenity-text" style="font-family: Raleway, sans-serif; font-size: 22px; line-height: 28px; color: #474746; font-weight: 600;"">
+                                            <ul style="margin: 0px; padding: 0px;">
+                                                <li>And of course... seriously good vibes LOL</li>
+                                            </ul>                                            
+                                        </td>
+                                  </tr>
+                              </table>
+                          </td>
+                      </tr>
+                  </table>
+              </td>
+          </tr>
+
+        <!--Section 4: Image with list-- ENd> 
+
+
+
+
+            <!-- Section 5: Map Image -->
+            <tr>
+              <td align="center" class="map-section force-gray-bg" style="padding: 20px; background-color:#EDEDED; padding-bottom: 50px; padding-top: 0px;">
+                <a href="https://www.google.com/maps?ll=1.319148,103.892532&z=20&t=m&hl=en-GB&gl=US&mapclient=embed&cid=15340252820170823128" target="_blank">
+                <img class="map-image" src="https://storage.mlcdn.com/account_image/946252/jGujxo1ZNBRAPM14QWelVRntbi7bOMmsN7gIY493.png" alt="Locate us on map" style="max-width: 780px; display: block;">
+                </a>
+              </td>
+            </tr>
+
+            <!-- Section 6: Discount -->
+            <tr style="background-color: #EDEDED">
+              <td align="center" class="force-gray-bg">
+                <table class="discount-table" width="780" cellpadding="0" cellspacing="0" border="0" style="background-color: #4B256D; margin-bottom: 50px;">
+                  <tr>
+                    <td align="center" class="force-purple-bg" style="padding: 30px 20px;">
+                      <p class="discount-text1" style="font-family: raleway, sans-serif; font-size: 30px; color: white; line-height: 35px; margin: 0; font-weight: 300;">
+                          To celebrate our soft launch,<br>
+                          we're offering an exclusive limited-time
+                      </p>
+                      <h1 class="discount-title" style="font-family: Poppins, Arial, sans-serif; font-size: 50px; font-weight:900; color: white; padding: 0px; margin: 0px; line-height: 60px; font-weight: 700;">
+                          DISCOUNT
+                      </h1>
+                      <p class="discount-text2" style="font-family: raleway, sans-serif; font-size: 28px; color: white; line-height: 35px; margin: 0px; padding: 0px; line-height: 25px;">
+                          on bookings!
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Section 7: CTA -->
+            <tr style="background-color:#EDEDED;">
+              <td align="center" class="cta-section force-gray-bg" style="padding: 0px; padding-bottom:0px;">
+                <a target="_blank" href="https://thevibe.sg/contact-us/" class="cta-button" style="background-color:#F54034; color: #fff; text-decoration: none; font-size: 25px; padding: 8px 50px; font-family: Poppins, sans-serif; display: inline-block; border-radius: 8px; font-weight: 400;">
+                   Book Your Training Room
+                </a>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr style="background-color:#EDEDED;">
+              <td align="center" class="footer-section force-gray-bg" style="padding: 30px; font-family: Poppins, sans-serif; font-size: 14px; color: #555;">
+                <p class="footer-text" style="font-family: raleway, sans-serif; font-size: 25px; color: #474746; line-height: 35px; margin-top: 0px; margin-bottom: 10px; padding-top: 0px;">Slots are filling fast and we'd love <span id="mobile-line-break">for you<br> to be among the first to experience <a style="color: #4B256D; text-decoration: none; font-weight: 700;" href="http://thevibe.sg/">The Vibe.</a></span></p>
+
+                <p class="footer-text" style="font-family: raleway, sans-serif; font-size: 25px; color: #474746; line-height: 35px; margin-top: 0px; padding-top: 0px;">Let's bring your next event <span id="mobile-line-break">to life – <br>professionally, comfortably,</span> <span id="mobile-line-break">and with flair.</span></p>
+
+                 <p id="footer-credit" style="margin-top: 50px; font-family: raleway, sans-serif; font-size: 21px; font-weight: 500; color: 474746;">Warmly,<br>The Right Impact / The Vibe Team</p>
+                
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </body>
+  </html>
+              
